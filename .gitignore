@@ -1,2 +1,5 @@
 .DS_Store
 **/.DS_Store
+contact-api/.env
+contact-api/.runtime/
+contact-api/data/

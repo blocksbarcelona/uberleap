@@ -1,0 +1,13 @@
+{
+  "name": "uberleap-contact-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Anti-spam contact endpoint for uberleap.com forwarding inquiries to Telegram",
+  "scripts": {
+    "start": "./scripts/start.sh",
+    "stop": "./scripts/stop.sh",
+    "status": "./scripts/status.sh",
+    "restart": "./scripts/stop.sh && ./scripts/start.sh"
+  }
+}

@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uberleap - Intelligent Automation</title>
+    <title>Uberleap | Intelligent Automation</title>
+    <meta name="description" content="We build the future with Blockchain and AI technologies, streamlining processes for a smarter world.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;800&display=swap">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap');
-
         body,
         html {
             box-sizing: border-box;
         }
 
         *,
-        *:before,
-        *:after {
+        *::before,
+        *::after {
             box-sizing: inherit;
         }
 
@@ -23,14 +25,29 @@
         html {
             margin: 0;
             padding: 0;
-            height: 100%;
+            min-height: 100%;
             font-family: 'Manrope', sans-serif;
             background-color: #ffffff;
-            /* Reset to white */
-            color: #111;
+            color: #111111;
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
+        }
+
+        body {
+            min-height: 100dvh;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
         }
 
         /* Navigation */
@@ -41,34 +58,63 @@
             padding: 2.5rem 5vw;
             width: 100%;
             z-index: 10;
+            gap: 1.5rem;
         }
 
         .logo {
             height: 160px;
-            /* Doubled from 80px */
             width: auto;
             display: block;
-            /* Ensures no inline spacing issues */
             margin-left: -35px;
-            /* Compensating for built-in whitespace in the PNG */
         }
 
-        .nav-links {
-            display: none;
-            /* Hidden as requested */
-            gap: 3rem;
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
         }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #111;
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .lang-btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid transparent;
+            color: #767676;
+            font: inherit;
+            font-size: 0.85rem;
             font-weight: 500;
-            font-size: 1rem;
-            transition: opacity 0.3s ease;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.65rem 0.55rem;
+            min-width: 40px;
+            min-height: 44px;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
 
-        .nav-links a:hover {
-            opacity: 0.6;
+        .lang-btn:hover {
+            color: #111111;
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            color: #000000;
+            font-weight: 700;
+            border-bottom-color: #000000;
+        }
+
+        .lang-btn:focus-visible,
+        .cta-button:focus-visible,
+        .dialog-close:focus-visible,
+        .btn-secondary:focus-visible,
+        .btn-primary:focus-visible {
+            outline: 2px solid #000000;
+            outline-offset: 3px;
         }
 
         /* Main Content */
@@ -78,107 +124,459 @@
             flex-direction: column;
             justify-content: center;
             padding-left: 5vw;
-            /* Consistent viewport based padding */
             padding-right: 5vw;
+            padding-bottom: 2rem;
             position: relative;
             width: 100%;
-            /* Full width to match nav */
             box-sizing: border-box;
-            /* Ensure padding is included in width */
         }
 
-        h1 {
+        .hero h1 {
             font-size: 4rem;
-            /* Reduced from 5.5rem */
             font-weight: 300;
-            /* Reduced to Light */
             line-height: 1.1;
             letter-spacing: -0.03em;
             margin: 0 0 2rem 0;
             max-width: 900px;
             z-index: 2;
-            color: #000;
+            color: #000000;
         }
 
         .tagline {
             font-size: 1.5rem;
             font-weight: 400;
-            color: #555;
-            max-width: 550px;
+            color: #555555;
+            max-width: 560px;
             line-height: 1.6;
             z-index: 2;
-            margin-bottom: 3rem;
+            margin: 0 0 2.75rem 0;
         }
 
         /* CTA Button */
-        .cta-button {
-            display: none;
-            /* Hidden as requested */
+        .hero-actions {
+            display: flex;
             align-items: center;
-            padding: 1.2rem 3rem;
-            background-color: #000;
-            color: #fff;
-            text-decoration: none;
+            gap: 1rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 1rem 2.25rem;
+            min-height: 48px;
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #000000;
+            font: inherit;
             font-weight: 600;
-            font-size: 1rem;
-            transition: transform 0.3s ease, background-color 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
             border-radius: 2px;
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease;
         }
 
         .cta-button:hover {
-            transform: translateY(-2px);
-            background-color: #222;
+            background-color: #222222;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .cta-button:hover {
+                transform: translateY(-2px);
+            }
+        }
+
+        .cta-arrow {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .cta-button:hover .cta-arrow {
+                transform: translateX(3px);
+            }
         }
 
         /* Footer Section */
         footer {
             padding: 3rem 5vw;
-            /* Consistent padding with header/hero */
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             margin-top: auto;
-            background-color: rgba(255, 255, 255, 0.6);
-            /* More transparent footer */
+            background-color: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(10px);
         }
 
         .footer-info p {
-            margin: 0.5rem 0;
+            margin: 0.45rem 0;
             font-size: 0.9rem;
-            color: #666;
+            color: #666666;
         }
 
         .footer-info strong {
-            color: #000;
+            color: #000000;
             display: block;
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
+            margin-bottom: 0.85rem;
+            font-size: 1.05rem;
         }
 
-        .social-links {
-            display: none;
-            /* Hidden as requested */
-            gap: 1.5rem;
+        /* Contact Modal (<dialog>) */
+        dialog.contact-dialog {
+            width: min(500px, calc(100vw - 2rem));
+            max-width: 100%;
+            max-height: calc(100dvh - 2rem);
+            margin: auto;
+            padding: 2.25rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #111111;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+            opacity: 0;
+            transition-property: opacity, transform, display, overlay;
+            transition-duration: 0.24s;
+            transition-timing-function: ease-out;
+            transition-behavior: allow-discrete;
         }
 
-        .social-links a {
-            color: #000;
-            text-decoration: none;
-            font-size: 0.9rem;
+        @media (prefers-reduced-motion: no-preference) {
+            dialog.contact-dialog {
+                transform: translateY(10px) scale(0.985);
+            }
+        }
+
+        dialog.contact-dialog:modal {
+            overscroll-behavior: contain;
+        }
+
+        dialog.contact-dialog::backdrop {
+            background-color: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+            transition-property: background-color, backdrop-filter, display, overlay;
+            transition-duration: 0.24s;
+            transition-timing-function: ease-out;
+            transition-behavior: allow-discrete;
+        }
+
+        :is(dialog.contact-dialog[open]):where(:not([data-closing])) {
+            display: block;
+            opacity: 1;
+
+            @starting-style {
+                opacity: 0;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                transform: translateY(0) scale(1);
+
+                @starting-style {
+                    transform: translateY(10px) scale(0.985);
+                }
+            }
+
+            &::backdrop {
+                background-color: rgba(0, 0, 0, 0.42);
+                backdrop-filter: blur(3px);
+
+                @starting-style {
+                    background-color: rgba(0, 0, 0, 0);
+                    backdrop-filter: blur(0px);
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            dialog.contact-dialog,
+            dialog.contact-dialog::backdrop {
+                transition-duration: 0.1s;
+            }
+        }
+
+        .dialog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-block-end: 0.5rem;
+        }
+
+        .dialog-header h1 {
+            margin: 0;
+            font-size: 1.65rem;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: #000000;
+        }
+
+        .dialog-close {
+            appearance: none;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            color: #555555;
+            min-width: 48px;
+            min-height: 48px;
+            margin: -0.6rem -0.6rem 0 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.4rem;
+            line-height: 1;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .dialog-close:hover {
+            color: #000000;
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        .dialog-subtitle {
+            margin: 0 0 1.75rem 0;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #555555;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-block-end: 1.25rem;
+        }
+
+        .field label {
+            font-size: 0.875rem;
             font-weight: 600;
+            color: #111111;
+            line-height: 1.3;
+        }
+
+        .req-mark {
+            color: #555555;
+            font-weight: 400;
+        }
+
+        .field-hint {
+            font-size: 0.8rem;
+            color: #666666;
+            line-height: 1.4;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            font: inherit;
+            font-size: max(1rem, 1em);
+            line-height: 1.5;
+            color: #111111;
+            background-color: #ffffff;
+            border: 1px solid #767676;
+            border-radius: 2px;
+            padding: 0.7rem 0.85rem;
+            min-height: 48px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #767676;
+        }
+
+        .field input:focus-visible,
+        .field textarea:focus-visible {
+            outline: 2px solid #000000;
+            outline-offset: 1px;
+            border-color: #000000;
+        }
+
+        .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+            border-color: #b91c1c;
+            background-color: #fef2f2;
+        }
+
+        .error-msg {
+            display: none;
+            align-items: flex-start;
+            gap: 0.45rem;
+            color: #b91c1c;
+            font-size: 0.84rem;
+            line-height: 1.4;
+            margin-block-start: 0.15rem;
+        }
+
+        .error-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 50%;
+            background-color: #b91c1c;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-block-start: 0.12rem;
+        }
+
+        .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+            display: flex;
+        }
+
+        /* Honeypot hidden from visual users and assistive technology */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .turnstile-slot {
+            margin-block-end: 1.25rem;
+            min-height: 65px;
+        }
+
+        .form-status {
+            font-size: 0.88rem;
+            line-height: 1.45;
+            min-height: 1.3rem;
+            margin-block-end: 1rem;
+        }
+
+        .form-status.is-error {
+            color: #b91c1c;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.75rem;
+            margin-block-start: 0.25rem;
+        }
+
+        .btn-secondary,
+        .btn-primary {
+            font: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            min-height: 48px;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #333333;
+            border: 1px solid #cccccc;
+        }
+
+        .btn-secondary:hover {
+            border-color: #111111;
+            color: #000000;
+        }
+
+        .btn-primary {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #000000;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #222222;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* Success state */
+        .contact-success {
+            padding-block: 1rem 0.25rem;
+        }
+
+        .contact-success[hidden] {
+            display: none;
+        }
+
+        .contact-form[hidden] {
+            display: none;
+        }
+
+        .success-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid #000000;
+            font-size: 1.25rem;
+            margin-block-end: 1.1rem;
+        }
+
+        .contact-success h2 {
+            margin: 0 0 0.6rem 0;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #000000;
+        }
+
+        .contact-success p {
+            margin: 0 0 1.75rem 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555555;
+        }
+
+        @media (pointer: coarse) {
+            .field input,
+            .field textarea,
+            .btn-secondary,
+            .btn-primary {
+                min-height: 52px;
+            }
         }
 
         @media (max-width: 1024px) {
-            h1 {
+            .hero h1 {
                 font-size: 3.5rem;
             }
         }
 
         @media (max-width: 768px) {
-            h1 {
+            .hero h1 {
                 font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
             }
 
             nav {
@@ -187,12 +585,22 @@
 
             footer {
                 flex-direction: column;
-                gap: 2rem;
+                gap: 1.5rem;
                 align-items: flex-start;
             }
 
             .logo {
                 height: 100px;
+                margin-left: -20px;
+            }
+
+            dialog.contact-dialog {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
             }
         }
     </style>
@@ -200,39 +608,728 @@
 
 <body>
     <nav>
-        <!-- Inline style to force override for safety -->
         <img src="logo/logo3.png" alt="Uberleap" class="logo">
-        <div class="nav-links">
-            <a href="#">About</a>
-            <a href="#">Services</a>
-            <a href="#">Contact</a>
+        <div class="nav-controls">
+            <div class="lang-switcher" role="group" aria-label="Language selector" id="lang-switcher">
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                <button type="button" class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            </div>
         </div>
     </nav>
 
-    <section class="hero">
-        <h1>Intelligent Automation<br>for the Modern Era</h1>
-        <p class="tagline">We build the future with Blockchain and AI technologies, streamlining processes for a smarter
-            world.</p>
-        <div>
-            <a href="#" class="cta-button">Discover More</a>
+    <main class="hero">
+        <h1 id="hero-title">Intelligent Automation<br>for the Modern Era</h1>
+        <p class="tagline" id="hero-tagline">We build the future with Blockchain and AI technologies, streamlining processes for a smarter world.</p>
+        <div class="hero-actions">
+            <button type="button" id="contact-trigger" class="cta-button">
+                <span id="contact-trigger-label">Contact</span>
+                <span class="cta-arrow" aria-hidden="true">&#8594;</span>
+            </button>
         </div>
-    </section>
+    </main>
 
     <footer>
         <div class="footer-info">
             <strong>Uberleap Technologies</strong>
-            <p>Barcelona, Spain</p>
-            <p>&copy; <span id="year"></span> Uberleap. All rights reserved.</p>
-        </div>
-        <div class="social-links">
-            <a href="#">LinkedIn</a>
-            <a href="#">Twitter</a>
-            <a href="#">Instagram</a>
+            <p id="footer-location">Barcelona, Spain</p>
+            <p>&copy; <span id="year"></span> <span id="footer-rights">Uberleap. All rights reserved.</span></p>
         </div>
     </footer>
 
+    <dialog id="contact-dialog" class="contact-dialog" closedby="any" aria-labelledby="contact-title">
+        <div class="dialog-header">
+            <h1 id="contact-title">Get in touch</h1>
+            <button type="button" id="contact-close" class="dialog-close" aria-label="Close contact form">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <p class="dialog-subtitle" id="contact-subtitle">Tell us briefly about your project and we will get back to you soon.</p>
+
+        <form id="contact-form" class="contact-form" action="/api/contact" method="POST">
+            <div class="field">
+                <label for="contact-name">
+                    <span id="label-name">Name</span> <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    placeholder="Your name"
+                    autofocus
+                    aria-invalid="false"
+                    data-error="contact-name-error"
+                >
+                <div id="contact-name-error" class="error-msg">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span id="error-name-text">Please enter your name (at least 2 characters).</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="contact-email">
+                    <span id="label-email">Email</span> <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="contact-email-hint" class="field-hint">Format: name@company.com</span>
+                <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    required
+                    maxlength="200"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="name@company.com"
+                    aria-describedby="contact-email-hint"
+                    aria-invalid="false"
+                    data-error="contact-email-error"
+                >
+                <div id="contact-email-error" class="error-msg">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span id="error-email-text">Please enter a valid email address.</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="contact-message">
+                    <span id="label-message">Message</span> <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    minlength="10"
+                    maxlength="3000"
+                    rows="4"
+                    enterkeyhint="send"
+                    placeholder="How can we help you?"
+                    aria-invalid="false"
+                    data-error="contact-message-error"
+                ></textarea>
+                <div id="contact-message-error" class="error-msg">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span id="error-message-text">Please write a message (at least 10 characters).</span>
+                </div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div id="turnstile-slot" class="turnstile-slot"></div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+                <button type="button" id="contact-cancel" class="btn-secondary">Cancel</button>
+                <button type="submit" id="contact-submit" class="btn-primary">Send message</button>
+            </div>
+        </form>
+
+        <div id="contact-success" class="contact-success" hidden>
+            <div class="success-mark" aria-hidden="true">&#10003;</div>
+            <h2 id="success-title" tabindex="-1">Message sent</h2>
+            <p id="success-text">Thank you for reaching out. We have received your message and will reply shortly.</p>
+            <div class="form-actions">
+                <button type="button" id="success-close" class="btn-primary">Close</button>
+            </div>
+        </div>
+    </dialog>
+
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        (() => {
+            const TURNSTILE_SITE_KEY = '0x4AAAAAAGT4LVzl9IWVMn3z';
+            const STORAGE_LANG_KEY = 'uberleap_lang';
+            const SUPPORTED_LANGS = ['es', 'ca', 'en'];
+
+            const TRANSLATIONS = {
+                en: {
+                    pageTitle: 'Uberleap | Intelligent Automation',
+                    metaDescription: 'We build the future with Blockchain and AI technologies, streamlining processes for a smarter world.',
+                    langNavLabel: 'Language selector',
+                    heroTitle: 'Intelligent Automation<br>for the Modern Era',
+                    heroTagline: 'We build the future with Blockchain and AI technologies, streamlining processes for a smarter world.',
+                    contactTrigger: 'Contact',
+                    footerLocation: 'Barcelona, Spain',
+                    footerRights: 'Uberleap. All rights reserved.',
+                    modalTitle: 'Get in touch',
+                    modalCloseLabel: 'Close contact form',
+                    modalSubtitle: 'Tell us briefly about your project and we will get back to you soon.',
+                    labelName: 'Name',
+                    placeholderName: 'Your name',
+                    errorName: 'Please enter your name (at least 2 characters).',
+                    labelEmail: 'Email',
+                    hintEmail: 'Format: name@company.com',
+                    placeholderEmail: 'name@company.com',
+                    errorEmail: 'Please enter a valid email address.',
+                    labelMessage: 'Message',
+                    placeholderMessage: 'How can we help you?',
+                    errorMessage: 'Please write a message (at least 10 characters).',
+                    errorIconLabel: 'Error',
+                    cancel: 'Cancel',
+                    submit: 'Send message',
+                    sending: 'Sending...',
+                    successTitle: 'Message sent',
+                    successText: 'Thank you for reaching out. We have received your message and will reply shortly.',
+                    close: 'Close',
+                    errCaptcha: 'Please complete the security verification before sending.',
+                    errRateLimit: 'Too many attempts. Please wait a few minutes and try again.',
+                    errTooFast: 'Please take a moment to review your message and try again.',
+                    errGeneric: 'We could not send your message right now. Please try again in a moment.'
+                },
+                es: {
+                    pageTitle: 'Uberleap | Automatización Inteligente',
+                    metaDescription: 'Construimos el futuro con tecnologías de Blockchain e IA, simplificando procesos para un mundo más inteligente.',
+                    langNavLabel: 'Selector de idioma',
+                    heroTitle: 'Automatización inteligente<br>para la era moderna',
+                    heroTagline: 'Construimos el futuro con tecnologías de Blockchain e IA, simplificando procesos para un mundo más inteligente.',
+                    contactTrigger: 'Contacto',
+                    footerLocation: 'Barcelona, España',
+                    footerRights: 'Uberleap. Todos los derechos reservados.',
+                    modalTitle: 'Contacta con nosotros',
+                    modalCloseLabel: 'Cerrar formulario de contacto',
+                    modalSubtitle: 'Cuéntanos brevemente en qué podemos ayudarte y te responderemos pronto.',
+                    labelName: 'Nombre',
+                    placeholderName: 'Tu nombre',
+                    errorName: 'Introduce tu nombre (al menos 2 caracteres).',
+                    labelEmail: 'Correo electrónico',
+                    hintEmail: 'Formato: nombre@empresa.com',
+                    placeholderEmail: 'nombre@empresa.com',
+                    errorEmail: 'Introduce un correo electrónico válido.',
+                    labelMessage: 'Mensaje',
+                    placeholderMessage: '¿En qué podemos ayudarte?',
+                    errorMessage: 'Escribe tu mensaje (al menos 10 caracteres).',
+                    errorIconLabel: 'Error',
+                    cancel: 'Cancelar',
+                    submit: 'Enviar mensaje',
+                    sending: 'Enviando...',
+                    successTitle: 'Mensaje enviado',
+                    successText: 'Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible.',
+                    close: 'Cerrar',
+                    errCaptcha: 'Completa la verificación de seguridad antes de enviar.',
+                    errRateLimit: 'Demasiados intentos. Espera unos minutos y vuelve a intentarlo.',
+                    errTooFast: 'Tómate un momento para revisar tu mensaje e inténtalo de nuevo.',
+                    errGeneric: 'No hemos podido enviar tu mensaje ahora mismo. Inténtalo de nuevo en unos instantes.'
+                },
+                ca: {
+                    pageTitle: 'Uberleap | Automatització Intel·ligent',
+                    metaDescription: 'Construïm el futur amb tecnologies de Blockchain i IA, simplificant processos per a un món més intel·ligent.',
+                    langNavLabel: "Selector d'idioma",
+                    heroTitle: "Automatització intel·ligent<br>per a l'era moderna",
+                    heroTagline: 'Construïm el futur amb tecnologies de Blockchain i IA, simplificant processos per a un món més intel·ligent.',
+                    contactTrigger: 'Contacte',
+                    footerLocation: 'Barcelona, Espanya',
+                    footerRights: 'Uberleap. Tots els drets reservats.',
+                    modalTitle: 'Contacta amb nosaltres',
+                    modalCloseLabel: 'Tancar el formulari de contacte',
+                    modalSubtitle: "Explica'ns breument en què podem ajudar-te i et respondrem aviat.",
+                    labelName: 'Nom',
+                    placeholderName: 'El teu nom',
+                    errorName: 'Introdueix el teu nom (almenys 2 caràcters).',
+                    labelEmail: 'Correu electrònic',
+                    hintEmail: 'Format: nom@empresa.com',
+                    placeholderEmail: 'nom@empresa.com',
+                    errorEmail: 'Introdueix un correu electrònic vàlid.',
+                    labelMessage: 'Missatge',
+                    placeholderMessage: 'En què podem ajudar-te?',
+                    errorMessage: 'Escriu el teu missatge (almenys 10 caràcters).',
+                    errorIconLabel: 'Error',
+                    cancel: 'Cancel·lar',
+                    submit: 'Enviar missatge',
+                    sending: 'Enviant...',
+                    successTitle: 'Missatge enviat',
+                    successText: "Gràcies per escriure'ns. Hem rebut el teu missatge i et respondrem ben aviat.",
+                    close: 'Tancar',
+                    errCaptcha: "Completa la verificació de seguretat abans d'enviar.",
+                    errRateLimit: 'Massa intents. Espera uns minuts i torna-ho a provar.',
+                    errTooFast: "Pren-te un moment per revisar el missatge i torna-ho a provar.",
+                    errGeneric: "No hem pogut enviar el missatge ara mateix. Torna-ho a provar d'aquí a uns instants."
+                }
+            };
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            let currentLang = 'en';
+            let dialogOpenedAt = 0;
+            let turnstileWidgetId = null;
+            let turnstileRenderedLang = null;
+            let turnstileToken = '';
+            let turnstileScriptLoading = false;
+            let isSubmitting = false;
+
+            const dialog = document.getElementById('contact-dialog');
+            const triggerBtn = document.getElementById('contact-trigger');
+            const closeBtn = document.getElementById('contact-close');
+            const cancelBtn = document.getElementById('contact-cancel');
+            const successCloseBtn = document.getElementById('success-close');
+            const form = document.getElementById('contact-form');
+            const successBox = document.getElementById('contact-success');
+            const successTitle = document.getElementById('success-title');
+            const submitBtn = document.getElementById('contact-submit');
+            const statusEl = document.getElementById('form-status');
+            const turnstileSlot = document.getElementById('turnstile-slot');
+            const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+
+            function detectPreferredLanguage() {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+                if (SUPPORTED_LANGS.includes(queryLang)) return queryLang;
+
+                try {
+                    const saved = localStorage.getItem(STORAGE_LANG_KEY);
+                    if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+                } catch (_) {
+                    // Ignore storage errors in restricted contexts
+                }
+
+                const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || 'en'];
+
+                for (const raw of browserLangs) {
+                    const primary = String(raw || '').toLowerCase().split('-')[0];
+                    if (SUPPORTED_LANGS.includes(primary)) return primary;
+                }
+
+                return 'en';
+            }
+
+            function applyLanguage(lang, persist = false) {
+                const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+                currentLang = safeLang;
+                const t = TRANSLATIONS[safeLang];
+
+                document.documentElement.lang = safeLang;
+                document.title = t.pageTitle;
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
+
+                document.getElementById('lang-switcher').setAttribute('aria-label', t.langNavLabel);
+                document.getElementById('hero-title').innerHTML = t.heroTitle;
+                document.getElementById('hero-tagline').textContent = t.heroTagline;
+                document.getElementById('contact-trigger-label').textContent = t.contactTrigger;
+                document.getElementById('footer-location').textContent = t.footerLocation;
+                document.getElementById('footer-rights').textContent = t.footerRights;
+
+                document.getElementById('contact-title').textContent = t.modalTitle;
+                closeBtn.setAttribute('aria-label', t.modalCloseLabel);
+                document.getElementById('contact-subtitle').textContent = t.modalSubtitle;
+                document.getElementById('label-name').textContent = t.labelName;
+                document.getElementById('contact-name').placeholder = t.placeholderName;
+                document.getElementById('error-name-text').textContent = t.errorName;
+                document.getElementById('label-email').textContent = t.labelEmail;
+                document.getElementById('contact-email-hint').textContent = t.hintEmail;
+                document.getElementById('contact-email').placeholder = t.placeholderEmail;
+                document.getElementById('error-email-text').textContent = t.errorEmail;
+                document.getElementById('label-message').textContent = t.labelMessage;
+                document.getElementById('contact-message').placeholder = t.placeholderMessage;
+                document.getElementById('error-message-text').textContent = t.errorMessage;
+                document.querySelectorAll('.error-badge').forEach((badge) => {
+                    badge.setAttribute('aria-label', t.errorIconLabel);
+                });
+
+                cancelBtn.textContent = t.cancel;
+                submitBtn.textContent = isSubmitting ? t.sending : t.submit;
+                successTitle.textContent = t.successTitle;
+                document.getElementById('success-text').textContent = t.successText;
+                successCloseBtn.textContent = t.close;
+
+                langButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', btn.dataset.lang === safeLang ? 'true' : 'false');
+                });
+
+                if (persist) {
+                    try {
+                        localStorage.setItem(STORAGE_LANG_KEY, safeLang);
+                    } catch (_) {
+                        // Ignore storage errors
+                    }
+                }
+
+                if (turnstileWidgetId !== null && window.turnstile && dialog.open) {
+                    rerenderTurnstile();
+                }
+            }
+
+            langButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyLanguage(btn.dataset.lang, true);
+                });
+            });
+
+            // Smooth top-layer exit fallback for Firefox & Safari
+            let supportsDisplayTransition;
+            function canTransitionDisplay() {
+                if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+                if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+                    return false;
+                }
+                const probe = document.createElement('div');
+                probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+                document.body.appendChild(probe);
+                getComputedStyle(probe).display;
+                probe.style.display = 'none';
+                supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+                probe.remove();
+                return supportsDisplayTransition;
+            }
+
+            function supportsTopLayerExit() {
+                return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+            }
+
+            async function closeTopLayer(el) {
+                if (!el.open) return;
+                if (!supportsTopLayerExit()) {
+                    el.setAttribute('data-closing', '');
+                    const animations = el.getAnimations({ subtree: true });
+                    if (animations.length > 0) {
+                        await Promise.race([
+                            Promise.allSettled(animations.map((a) => a.finished)),
+                            new Promise((r) => setTimeout(r, 600))
+                        ]);
+                    }
+                    if (!el.hasAttribute('data-closing')) return;
+                    el.removeAttribute('data-closing');
+                }
+                el.close();
+            }
+
+            dialog.addEventListener('cancel', (event) => {
+                event.preventDefault();
+                closeTopLayer(dialog);
+            });
+
+            dialog.addEventListener('close', () => {
+                dialog.returnValue = '';
+                dialog.removeAttribute('data-closing');
+            });
+
+            // Light-dismiss fallback where closedby="any" is unsupported (Safari)
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const isOutside = (e) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                let pressedOutside = false;
+                dialog.addEventListener('pointerdown', (e) => {
+                    pressedOutside = isOutside(e);
+                });
+                dialog.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && isOutside(e)) {
+                        closeTopLayer(dialog);
+                    }
+                    pressedOutside = false;
+                });
+            }
+
+            // Accessible validation sync (:user-invalid + aria-invalid + aria-describedby + live announcer)
+            const linkError = (el, shown) => {
+                const errorId = el.dataset.error;
+                if (!errorId) return;
+                const ids = (el.getAttribute('aria-describedby') || '')
+                    .split(/\s+/)
+                    .filter((id) => id && id !== errorId);
+                if (shown) ids.push(errorId);
+                if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+                else el.removeAttribute('aria-describedby');
+            };
+
+            const announcer = document.createElement('div');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.classList.add('visually-hidden');
+            document.body.append(announcer);
+            let announceTimer;
+            let announcedField;
+
+            const spokenText = (node) => {
+                const copy = node.cloneNode(true);
+                copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+                copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+                    n.replaceWith(`${n.getAttribute('aria-label')}: `);
+                });
+                return copy.textContent.replace(/\s+/g, ' ').trim();
+            };
+
+            const announceError = (el) => {
+                const error = document.getElementById(el.dataset.error);
+                if (!error) return;
+                const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+                clearTimeout(announceTimer);
+                announcer.textContent = '';
+                announcedField = el;
+                announceTimer = setTimeout(() => {
+                    announcer.textContent = label + spokenText(error);
+                }, 500);
+            };
+
+            const flagged = new WeakSet();
+            const announced = new WeakSet();
+            const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+            const dirtyState = new WeakMap();
+
+            const syncAria = (el, announce = false) => {
+                if (!el.matches?.('input, textarea') || el.closest('.hp-field')) return;
+                const invalid = supportsUserInvalid
+                    ? el.matches(':user-invalid')
+                    : el.classList.contains('user-invalid-fallback');
+                if (invalid) {
+                    if (announce && !announced.has(el)) {
+                        announceError(el);
+                        announced.add(el);
+                    }
+                    el.setAttribute('aria-invalid', 'true');
+                    linkError(el, true);
+                    flagged.add(el);
+                } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+                    el.setAttribute('aria-invalid', 'false');
+                    linkError(el, false);
+                    flagged.delete(el);
+                    announced.delete(el);
+                    if (announcedField === el) {
+                        clearTimeout(announceTimer);
+                        announcer.textContent = '';
+                    }
+                }
+            };
+
+            const updateFallbackState = (el) => {
+                if (supportsUserInvalid || !el.validity || el.closest('.hp-field')) return;
+                const isValid = el.validity.valid;
+                el.classList.toggle('user-invalid-fallback', !isValid);
+                el.classList.toggle('user-valid-fallback', isValid);
+            };
+
+            form.querySelectorAll('input, textarea').forEach((el) => {
+                if (!el.closest('.hp-field')) syncAria(el);
+            });
+
+            form.addEventListener('blur', (e) => {
+                const el = e.target;
+                if (!el.matches?.('input, textarea') || el.closest('.hp-field')) return;
+                if (!supportsUserInvalid) {
+                    const st = dirtyState.get(el) || { interacted: false, blurred: false };
+                    st.blurred = true;
+                    dirtyState.set(el, st);
+                    if (st.interacted) updateFallbackState(el);
+                }
+                syncAria(el, true);
+            }, true);
+
+            form.addEventListener('input', (e) => {
+                const el = e.target;
+                if (!el.matches?.('input, textarea') || el.closest('.hp-field')) return;
+                if (!supportsUserInvalid) {
+                    const st = dirtyState.get(el) || { interacted: false, blurred: false };
+                    st.interacted = true;
+                    dirtyState.set(el, st);
+                    if (st.blurred) updateFallbackState(el);
+                }
+                if (el.hasAttribute('aria-invalid')) syncAria(el);
+                if (statusEl.textContent) {
+                    statusEl.textContent = '';
+                    statusEl.classList.remove('is-error');
+                }
+            });
+
+            let focusedInvalidDuringSubmit = false;
+            form.addEventListener('invalid', (e) => {
+                e.preventDefault();
+                const el = e.target;
+                if (!supportsUserInvalid) {
+                    dirtyState.set(el, { interacted: true, blurred: true });
+                    updateFallbackState(el);
+                }
+                announced.add(el);
+                syncAria(el);
+                if (!focusedInvalidDuringSubmit) {
+                    focusedInvalidDuringSubmit = true;
+                    el.focus();
+                    queueMicrotask(() => {
+                        focusedInvalidDuringSubmit = false;
+                    });
+                }
+            }, true);
+
+            form.addEventListener('reset', () => {
+                setTimeout(() => {
+                    form.querySelectorAll('input, textarea').forEach((el) => {
+                        if (el.closest('.hp-field')) return;
+                        dirtyState.delete(el);
+                        el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+                        syncAria(el);
+                    });
+                });
+            });
+
+            // Cloudflare Turnstile lazy loader and explicit renderer
+            function getTurnstileLang() {
+                return currentLang === 'ca' ? 'auto' : currentLang;
+            }
+
+            function renderTurnstile() {
+                if (!window.turnstile || turnstileWidgetId !== null) return;
+                turnstileSlot.innerHTML = '';
+                turnstileToken = '';
+                turnstileRenderedLang = getTurnstileLang();
+                turnstileWidgetId = window.turnstile.render(turnstileSlot, {
+                    sitekey: TURNSTILE_SITE_KEY,
+                    theme: 'light',
+                    size: 'flexible',
+                    language: turnstileRenderedLang,
+                    callback: (token) => {
+                        turnstileToken = token;
+                        if (statusEl.classList.contains('is-error')) {
+                            statusEl.textContent = '';
+                            statusEl.classList.remove('is-error');
+                        }
+                    },
+                    'expired-callback': () => {
+                        turnstileToken = '';
+                    },
+                    'error-callback': () => {
+                        turnstileToken = '';
+                    }
+                });
+            }
+
+            function rerenderTurnstile() {
+                if (window.turnstile && turnstileWidgetId !== null) {
+                    try {
+                        window.turnstile.remove(turnstileWidgetId);
+                    } catch (_) {
+                        // Ignore cleanup errors
+                    }
+                    turnstileWidgetId = null;
+                }
+                renderTurnstile();
+            }
+
+            function ensureTurnstileLoaded() {
+                if (window.turnstile) {
+                    if (turnstileWidgetId !== null && turnstileRenderedLang !== getTurnstileLang()) {
+                        rerenderTurnstile();
+                    } else {
+                        renderTurnstile();
+                    }
+                    return;
+                }
+                if (turnstileScriptLoading) return;
+                turnstileScriptLoading = true;
+                const script = document.createElement('script');
+                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                script.async = true;
+                script.defer = true;
+                script.onload = () => {
+                    turnstileScriptLoading = false;
+                    if (dialog.open) renderTurnstile();
+                };
+                script.onerror = () => {
+                    turnstileScriptLoading = false;
+                };
+                document.head.appendChild(script);
+            }
+
+            function openContactModal() {
+                form.hidden = false;
+                successBox.hidden = true;
+                statusEl.textContent = '';
+                statusEl.classList.remove('is-error');
+                dialogOpenedAt = Date.now();
+                dialog.showModal();
+                ensureTurnstileLoaded();
+            }
+
+            triggerBtn.addEventListener('click', openContactModal);
+            closeBtn.addEventListener('click', () => closeTopLayer(dialog));
+            cancelBtn.addEventListener('click', () => closeTopLayer(dialog));
+            successCloseBtn.addEventListener('click', () => closeTopLayer(dialog));
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (isSubmitting) return;
+
+                if (!form.checkValidity()) {
+                    return;
+                }
+
+                const t = TRANSLATIONS[currentLang];
+                if (!turnstileToken) {
+                    statusEl.textContent = t.errCaptcha;
+                    statusEl.classList.add('is-error');
+                    return;
+                }
+
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = t.sending;
+                statusEl.textContent = '';
+                statusEl.classList.remove('is-error');
+
+                const payload = {
+                    name: document.getElementById('contact-name').value.trim(),
+                    email: document.getElementById('contact-email').value.trim(),
+                    message: document.getElementById('contact-message').value.trim(),
+                    website: document.getElementById('contact-website').value,
+                    lang: currentLang,
+                    openedAt: dialogOpenedAt,
+                    turnstileToken
+                };
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json().catch(() => ({}));
+
+                    if (response.ok && data.ok) {
+                        form.reset();
+                        turnstileToken = '';
+                        if (window.turnstile && turnstileWidgetId !== null) {
+                            window.turnstile.reset(turnstileWidgetId);
+                        }
+                        form.hidden = true;
+                        successBox.hidden = false;
+                        successTitle.focus();
+                    } else {
+                        let msg = t.errGeneric;
+                        if (data.error === 'rate_limited' || response.status === 429) {
+                            msg = t.errRateLimit;
+                        } else if (data.error === 'captcha_failed') {
+                            msg = t.errCaptcha;
+                        } else if (data.error === 'too_fast') {
+                            msg = t.errTooFast;
+                        }
+                        statusEl.textContent = msg;
+                        statusEl.classList.add('is-error');
+                        turnstileToken = '';
+                        if (window.turnstile && turnstileWidgetId !== null) {
+                            window.turnstile.reset(turnstileWidgetId);
+                        }
+                    }
+                } catch (_) {
+                    statusEl.textContent = t.errGeneric;
+                    statusEl.classList.add('is-error');
+                } finally {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = TRANSLATIONS[currentLang].submit;
+                }
+            });
+
+            applyLanguage(detectPreferredLanguage(), false);
+        })();
     </script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ba97714010c641e8a21caf29e648a45f"}'></script>
