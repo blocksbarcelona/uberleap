@@ -51,7 +51,7 @@
         }
 
         /* Navigation */
-        nav {
+        header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -159,6 +159,10 @@
             gap: 1rem;
         }
 
+        .hero-actions[hidden] {
+            display: none;
+        }
+
         .cta-button {
             display: inline-flex;
             align-items: center;
@@ -222,6 +226,33 @@
             display: block;
             margin-bottom: 0.85rem;
             font-size: 1.05rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            color: #555555;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #000000;
+        }
+
+        .footer-legal a:focus-visible {
+            outline: 2px solid #000000;
+            outline-offset: 3px;
         }
 
         /* Contact Modal (<dialog>) */
@@ -559,7 +590,8 @@
             .field input,
             .field textarea,
             .btn-secondary,
-            .btn-primary {
+            .btn-primary,
+            .footer-legal a {
                 min-height: 52px;
             }
         }
@@ -579,7 +611,7 @@
                 font-size: 1.2rem;
             }
 
-            nav {
+            header {
                 padding: 1.5rem 5vw;
             }
 
@@ -607,7 +639,7 @@
 </head>
 
 <body>
-    <nav>
+    <header>
         <img src="logo/logo3.png" alt="Uberleap" class="logo">
         <div class="nav-controls">
             <div class="lang-switcher" role="group" aria-label="Language selector" id="lang-switcher">
@@ -616,12 +648,13 @@
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
             </div>
         </div>
-    </nav>
+    </header>
 
     <main class="hero">
         <h1 id="hero-title">Intelligent Automation<br>for the Modern Era</h1>
         <p class="tagline" id="hero-tagline">We build the future with Blockchain and AI technologies, streamlining processes for a smarter world.</p>
-        <div class="hero-actions">
+        <!-- Temporarily hidden until commercial legal notice address is confirmed -->
+        <div class="hero-actions" hidden>
             <button type="button" id="contact-trigger" class="cta-button">
                 <span id="contact-trigger-label">Contact</span>
                 <span class="cta-arrow" aria-hidden="true">&#8594;</span>
@@ -635,6 +668,10 @@
             <p id="footer-location">Barcelona, Spain</p>
             <p>&copy; <span id="year"></span> <span id="footer-rights">Uberleap. All rights reserved.</span></p>
         </div>
+        <nav class="footer-legal" aria-label="Legal" id="footer-legal-nav">
+            <a href="/privacy/" id="link-privacy">Privacy Policy</a>
+            <a href="/cookies/" id="link-cookies">Cookie Policy</a>
+        </nav>
     </footer>
 
     <dialog id="contact-dialog" class="contact-dialog" closedby="any" aria-labelledby="contact-title">
@@ -761,6 +798,9 @@
                     contactTrigger: 'Contact',
                     footerLocation: 'Barcelona, Spain',
                     footerRights: 'Uberleap. All rights reserved.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Privacy Policy',
+                    linkCookies: 'Cookie Policy',
                     modalTitle: 'Get in touch',
                     modalCloseLabel: 'Close contact form',
                     modalSubtitle: 'Tell us briefly about your project and we will get back to you soon.',
@@ -795,6 +835,9 @@
                     contactTrigger: 'Contacto',
                     footerLocation: 'Barcelona, España',
                     footerRights: 'Uberleap. Todos los derechos reservados.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Política de privacidad',
+                    linkCookies: 'Política de cookies',
                     modalTitle: 'Contacta con nosotros',
                     modalCloseLabel: 'Cerrar formulario de contacto',
                     modalSubtitle: 'Cuéntanos brevemente en qué podemos ayudarte y te responderemos pronto.',
@@ -829,6 +872,9 @@
                     contactTrigger: 'Contacte',
                     footerLocation: 'Barcelona, Espanya',
                     footerRights: 'Uberleap. Tots els drets reservats.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Política de privacitat',
+                    linkCookies: 'Política de cookies',
                     modalTitle: 'Contacta amb nosaltres',
                     modalCloseLabel: 'Tancar el formulari de contacte',
                     modalSubtitle: "Explica'ns breument en què podem ajudar-te i et respondrem aviat.",
@@ -919,6 +965,9 @@
                 document.getElementById('contact-trigger-label').textContent = t.contactTrigger;
                 document.getElementById('footer-location').textContent = t.footerLocation;
                 document.getElementById('footer-rights').textContent = t.footerRights;
+                document.getElementById('footer-legal-nav').setAttribute('aria-label', t.legalNavLabel);
+                document.getElementById('link-privacy').textContent = t.linkPrivacy;
+                document.getElementById('link-cookies').textContent = t.linkCookies;
 
                 document.getElementById('contact-title').textContent = t.modalTitle;
                 closeBtn.setAttribute('aria-label', t.modalCloseLabel);

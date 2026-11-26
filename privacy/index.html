@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Privacy Policy | Uberleap</title>
+    <meta name="description" content="Privacy information for uberleap.com.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;800&display=swap">
+    <style>
+        body,
+        html {
+            box-sizing: border-box;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Manrope', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body {
+            min-height: 100dvh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5vw;
+            width: 100%;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo {
+            height: 112px;
+            width: auto;
+            display: block;
+            margin-left: -24px;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .lang-btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid transparent;
+            color: #767676;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.65rem 0.55rem;
+            min-inline-size: 40px;
+            min-block-size: 44px;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: #111111;
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            color: #000000;
+            font-weight: 700;
+            border-bottom-color: #000000;
+        }
+
+        :where(a:any-link, button):focus-visible {
+            outline: 2px solid #000000;
+            outline-offset: 3px;
+        }
+
+        main {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 780px;
+            padding: 3rem 5vw 4rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-block-size: 44px;
+            color: #555555;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-block-end: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #000000;
+        }
+
+        article h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin: 0 0 0.75rem 0;
+            color: #000000;
+        }
+
+        .updated {
+            font-size: 0.88rem;
+            color: #666666;
+            margin: 0 0 2.5rem 0;
+        }
+
+        article h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #000000;
+            margin: 2rem 0 0.75rem 0;
+            line-height: 1.35;
+        }
+
+        article p,
+        article li {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: #333333;
+        }
+
+        article p {
+            margin: 0 0 1rem 0;
+        }
+
+        article ul {
+            margin: 0 0 1.25rem 0;
+            padding-inline-start: 1.25rem;
+        }
+
+        article li {
+            margin-block-end: 0.45rem;
+        }
+
+        article a {
+            color: #000000;
+            text-underline-offset: 3px;
+        }
+
+        footer {
+            padding: 2.5rem 5vw;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .footer-info p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: #666666;
+        }
+
+        .footer-info strong {
+            color: #000000;
+            display: block;
+            margin-bottom: 0.65rem;
+            font-size: 1.02rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            color: #555555;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal a:hover,
+        .footer-legal a[aria-current="page"] {
+            color: #000000;
+        }
+
+        .footer-legal a[aria-current="page"] {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        @media (pointer: coarse) {
+            .lang-btn,
+            .back-link,
+            .footer-legal a {
+                min-block-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1.25rem 5vw;
+            }
+
+            .logo {
+                height: 84px;
+                margin-left: -16px;
+            }
+
+            article h1 {
+                font-size: 2rem;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="/" class="brand-link" id="brand-link">
+            <img src="/logo/logo3.png" alt="Uberleap, back to home" class="logo" id="brand-logo">
+        </a>
+        <div class="lang-switcher" role="group" aria-label="Language selector" id="lang-switcher">
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <a href="/" class="back-link" id="back-link">
+            <span aria-hidden="true">&#8592;</span>
+            <span id="back-link-text">Back to home</span>
+        </a>
+
+        <article id="policy-content"></article>
+    </main>
+
+    <footer>
+        <div class="footer-info">
+            <strong>Uberleap Technologies</strong>
+            <p id="footer-location">Barcelona, Spain</p>
+            <p>&copy; <span id="year"></span> <span id="footer-rights">Uberleap. All rights reserved.</span></p>
+        </div>
+        <nav class="footer-legal" aria-label="Legal" id="footer-legal-nav">
+            <a href="/privacy/" aria-current="page" id="link-privacy">Privacy Policy</a>
+            <a href="/cookies/" id="link-cookies">Cookie Policy</a>
+        </nav>
+    </footer>
+
+    <script>
+        (() => {
+            const STORAGE_LANG_KEY = 'uberleap_lang';
+            const SUPPORTED_LANGS = ['es', 'ca', 'en'];
+
+            const CONTENT = {
+                en: {
+                    pageTitle: 'Privacy Policy | Uberleap',
+                    metaDescription: 'Privacy information for uberleap.com.',
+                    brandAlt: 'Uberleap, back to home',
+                    langNavLabel: 'Language selector',
+                    backText: 'Back to home',
+                    footerLocation: 'Barcelona, Spain',
+                    footerRights: 'Uberleap. All rights reserved.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Privacy Policy',
+                    linkCookies: 'Cookie Policy',
+                    bodyHtml: `
+                        <h1>Privacy Policy</h1>
+                        <p class="updated">Last updated: November 2026</p>
+
+                        <h2>1. Informational scope of this website</h2>
+                        <p>This website (<strong>uberleap.com</strong>) is currently strictly informational. At this time, it does not offer active contact forms, user registration, online purchases, or direct collection of identifying personal data.</p>
+
+                        <h2>2. Technical server logs and security</h2>
+                        <p>To deliver the website reliably and protect it against abuse or attacks, traffic is routed through Cloudflare and served from infrastructure hosted within the European Union (Hetzner). Standard technical request data (such as IP address, timestamp, requested URL, and browser user agent) may be processed temporarily for security and operational diagnostics under legitimate interest in keeping the site secure.</p>
+
+                        <h2>3. Privacy-first analytics</h2>
+                        <p>This website uses Cloudflare Web Analytics to obtain aggregate traffic measurements. This service operates without cookies, does not store personal identifiers on your device, and does not track visitors across websites.</p>
+
+                        <h2>4. External typography</h2>
+                        <p>The Manrope typeface is loaded from Google Fonts. When your browser requests the font files, your IP address is transmitted to Google's servers solely to deliver the stylesheet and font assets.</p>
+
+                        <h2>5. Cookies and local storage</h2>
+                        <p>This website does not use advertising or behavioral tracking cookies. You can review full technical details in our <a href="/cookies/">Cookie Policy</a>.</p>
+
+                        <h2>6. Updates to this policy</h2>
+                        <p>Before enabling contact forms, direct communication channels, or commercial contracting through this website, this policy and the corresponding legal notice will be updated with full controller identification and dedicated channels to exercise data protection rights.</p>
+                    `
+                },
+                es: {
+                    pageTitle: 'Política de Privacidad | Uberleap',
+                    metaDescription: 'Información de privacidad de uberleap.com.',
+                    brandAlt: 'Uberleap, volver al inicio',
+                    langNavLabel: 'Selector de idioma',
+                    backText: 'Volver al inicio',
+                    footerLocation: 'Barcelona, España',
+                    footerRights: 'Uberleap. Todos los derechos reservados.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Política de privacidad',
+                    linkCookies: 'Política de cookies',
+                    bodyHtml: `
+                        <h1>Política de Privacidad</h1>
+                        <p class="updated">Última actualización: noviembre de 2026</p>
+
+                        <h2>1. Carácter informativo de este sitio web</h2>
+                        <p>Este sitio web (<strong>uberleap.com</strong>) tiene actualmente un carácter estrictamente informativo. En este momento no dispone de formularios de contacto activos, registro de usuarios, venta en línea ni recogida directa de datos personales identificativos.</p>
+
+                        <h2>2. Registros técnicos y seguridad</h2>
+                        <p>Para servir la página con estabilidad y protegerla frente a accesos maliciosos o ataques automatizados, el tráfico pasa a través de Cloudflare y se aloja en infraestructura situada en la Unión Europea (Hetzner). Los servidores pueden registrar de forma técnica y temporal metadatos básicos de conexión (como la dirección IP, la fecha y hora, la ruta solicitada y el navegador) únicamente por motivos de seguridad, diagnóstico y funcionamiento del servicio.</p>
+
+                        <h2>3. Analítica sin cookies</h2>
+                        <p>Este sitio utiliza Cloudflare Web Analytics para obtener métricas agregadas de visitas. Este servicio funciona sin instalar cookies, sin almacenar identificadores personales en tu dispositivo y sin realizar seguimiento entre distintos sitios web.</p>
+
+                        <h2>4. Tipografía externa</h2>
+                        <p>La tipografía Manrope se carga a través de Google Fonts. Al solicitar los archivos de fuente, tu navegador conecta con los servidores de Google exclusivamente para descargar la hoja de estilos y la tipografía.</p>
+
+                        <h2>5. Cookies y almacenamiento local</h2>
+                        <p>Esta web no utiliza cookies publicitarias ni de seguimiento comercial. Puedes consultar todos los detalles técnicos en la <a href="/cookies/">Política de cookies</a>.</p>
+
+                        <h2>6. Actualizaciones de esta política</h2>
+                        <p>En caso de habilitar en el futuro formularios de contacto, canales directos de comunicación o contratación de servicios a través de la web, esta política y el correspondiente aviso legal se actualizarán previamente con la identificación completa del titular y los canales para ejercer los derechos en materia de protección de datos.</p>
+                    `
+                },
+                ca: {
+                    pageTitle: 'Política de Privacitat | Uberleap',
+                    metaDescription: 'Informació de privacitat de uberleap.com.',
+                    brandAlt: "Uberleap, tornar a l'inici",
+                    langNavLabel: "Selector d'idioma",
+                    backText: "Tornar a l'inici",
+                    footerLocation: 'Barcelona, Espanya',
+                    footerRights: 'Uberleap. Tots els drets reservats.',
+                    legalNavLabel: 'Legal',
+                    linkPrivacy: 'Política de privacitat',
+                    linkCookies: 'Política de cookies',
+                    bodyHtml: `
+                        <h1>Política de Privacitat</h1>
+                        <p class="updated">Darrera actualització: novembre de 2026</p>
+
+                        <h2>1. Caràcter informatiu d'aquest lloc web</h2>
+                        <p>Aquest lloc web (<strong>uberleap.com</strong>) té actualment un caràcter estrictament informatiu. En aquest moment no disposa de formularis de contacte actius, registre d'usuaris, venda en línia ni recollida directa de dades personals identificatives.</p>
+
+                        <h2>2. Registres tècnics i seguretat</h2>
+                        <p>Per servir la pàgina amb estabilitat i protegir-la davant d'accessos maliciosos o atacs automatitzats, el trànsit passa a través de Cloudflare i s'allotja en infraestructura situada a la Unió Europea (Hetzner). Els servidors poden registrar de manera tècnica i temporal metadades bàsiques de connexió (com l'adreça IP, la data i hora, la ruta sol·licitada i el navegador) únicament per motius de seguretat, diagnòstic i funcionament del servei.</p>
+
+                        <h2>3. Analítica sense cookies</h2>
+                        <p>Aquest lloc utilitza Cloudflare Web Analytics per obtenir mètriques agregades de visites. Aquest servei funciona sense instal·lar cookies, sense emmagatzemar identificadors personals al teu dispositiu i sense fer seguiment entre diferents llocs web.</p>
+
+                        <h2>4. Tipografia externa</h2>
+                        <p>La tipografia Manrope es carrega mitjançant Google Fonts. En sol·licitar els fitxers de font, el navegador connecta amb els servidors de Google exclusivament per descarregar el full d'estils i la tipografia.</p>
+
+                        <h2>5. Cookies i emmagatzematge local</h2>
+                        <p>Aquesta web no utilitza cookies publicitàries ni de seguiment comercial. Pots consultar tots els detalls tècnics a la <a href="/cookies/">Política de cookies</a>.</p>
+
+                        <h2>6. Actualitzacions d'aquesta política</h2>
+                        <p>En cas d'habilitar en el futur formularis de contacte, canals directes de comunicació o contractació de serveis a través del web, aquesta política i l'avís legal corresponent s'actualitzaran prèviament amb la identificació completa del titular i els canals per exercir els drets en matèria de protecció de dades.</p>
+                    `
+                }
+            };
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+
+            function detectPreferredLanguage() {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+                if (SUPPORTED_LANGS.includes(queryLang)) return queryLang;
+
+                try {
+                    const saved = localStorage.getItem(STORAGE_LANG_KEY);
+                    if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+                } catch (_) {
+                    // Ignore storage restrictions
+                }
+
+                const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || 'en'];
+
+                for (const raw of browserLangs) {
+                    const primary = String(raw || '').toLowerCase().split('-')[0];
+                    if (SUPPORTED_LANGS.includes(primary)) return primary;
+                }
+
+                return 'en';
+            }
+
+            function applyLanguage(lang, persist = false) {
+                const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+                const t = CONTENT[safeLang];
+
+                document.documentElement.lang = safeLang;
+                document.title = t.pageTitle;
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
+
+                document.getElementById('brand-logo').alt = t.brandAlt;
+                document.getElementById('lang-switcher').setAttribute('aria-label', t.langNavLabel);
+                document.getElementById('back-link-text').textContent = t.backText;
+                document.getElementById('policy-content').innerHTML = t.bodyHtml;
+                document.getElementById('footer-location').textContent = t.footerLocation;
+                document.getElementById('footer-rights').textContent = t.footerRights;
+                document.getElementById('footer-legal-nav').setAttribute('aria-label', t.legalNavLabel);
+                document.getElementById('link-privacy').textContent = t.linkPrivacy;
+                document.getElementById('link-cookies').textContent = t.linkCookies;
+
+                langButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', btn.dataset.lang === safeLang ? 'true' : 'false');
+                });
+
+                if (persist) {
+                    try {
+                        localStorage.setItem(STORAGE_LANG_KEY, safeLang);
+                    } catch (_) {
+                        // Ignore storage restrictions
+                    }
+                }
+            }
+
+            langButtons.forEach((btn) => {
+                btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
+            });
+
+            applyLanguage(detectPreferredLanguage(), false);
+        })();
+    </script>
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ba97714010c641e8a21caf29e648a45f"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>
